@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>19 Dec • 1st Anniversary</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #090811;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .screen {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 24px;
+      text-align: center;
+    }
+    .screen.active { display: flex; }
+    .intro-word {
+      font-size: clamp(2.4rem, 9vw, 5rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      background: linear-gradient(90deg, #ffd6e7, #fff1c1, #c7e9ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .sphere-wrap {
+      position: relative;
+      width: 310px;
+      height: 310px;
+      perspective: 900px;
+      touch-action: none;
+      cursor: grab;
+    }
+    .sphere {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+    .tile {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 78px;
+      height: 78px;
+      margin: -39px 0 0 -39px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.28);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      backface-visibility: visible;
+    }
+    .tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .enter-btn {
+      margin-top: 28px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-size: 1rem;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+    }
+    .card {
+      max-width: 520px;
+      width: 100%;
+      padding: 32px 24px;
+      border-radius: 24px;
+      background: rgba(20, 18, 34, 0.88);
+      border: 1px solid rgba(255,255,255,0.16);
+      line-height: 1.8;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(255, 224, 178, 0.16);
+      color: #ffe3b8;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+    .card h1 { font-size: 1.7rem; margin-bottom: 12px; }
+    .card p { color: #e8e6f2; font-size: 1rem; }
+    .back-btn {
+      margin-top: 22px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      background: #ffe3b8;
+      color: #171424;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <section id="intro" class="screen active">
+    <div id="introText" class="intro-word">3</div>
+  </section>
+
+  <section id="globeScreen" class="screen">
+    <div id="sphereWrap" class="sphere-wrap">
+      <div id="sphere" class="sphere"></div>
+    </div>
+    <button id="enterBtn" class="enter-btn">• ENTER •</button>
+  </section>
+
+  <section id="letterScreen" class="screen">
+    <div class="card">
+      <div class="badge">19 DEC • 1ST ANNIVERSARY</div>
+      <h1>ขอบคุณสำหรับ 1 ปีที่ผ่านมา</h1>
+      <p>
+        ดีใจที่ได้ใช้เวลาร่วมกันและมีช่วงเวลาดีๆ ด้วยกันนะ
+        วันนี้แค่อยากเก็บความทรงจำทั้งหมดไว้ในที่เดียวแบบสบายๆ ไม่กดดัน
+      </p>
+      <button id="backBtn" class="back-btn">กลับไปหมุนลูกโลก</button>
+    </div>
+  </section>
+
+  <script>
+    // เปลี่ยนชื่อไฟล์รูปในโฟลเดอร์ images/ ได้ตามจริง
+    const PHOTOS = [
+      "images/1.jpg", "images/2.jpg", "images/3.jpg",
+      "images/4.jpg", "images/5.jpg", "images/6.jpg",
+      "images/7.jpg", "images/8.jpg", "images/9.jpg",
+      "images/10.jpg", "images/11.jpg", "images/12.jpg"
+    ];
+
+    const introWords = ["3", "2", "1", "19 DEC", "1 YEAR", "ANNIVERSARY", "FOR YOU"];
+    const introText = document.getElementById("introText");
+    let step = 0;
+
+    const timer = setInterval(() => {
+      step++;
+      if (step < introWords.length) {
+        introText.textContent = introWords[step];
+      } else {
+        clearInterval(timer);
+        showScreen("globeScreen");
+      }
+    }, 650);
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    const sphere = document.getElementById("sphere");
+    const count = 18;
+    const radius = 128;
+
+    for (let i = 0; i < count; i++) {
+      const phi = Math.acos(1 - (2 * (i + 0.5)) / count);
+      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+      const x = radius * Math.sin(phi) * Math.cos(theta);
+      const y = radius * Math.cos(phi);
+      const z = radius * Math.sin(phi) * Math.sin(theta);
+
+      const tile = document.createElement("div");
+      tile.className = "tile";
+      tile.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${theta}rad)`;
+
+      const img = document.createElement("img");
+      img.src = PHOTOS[i % PHOTOS.length];
+      img.alt = "memory";
+      img.onerror = () => {
+        tile.style.background = `hsl(${(i * 28) % 360}, 55%, 35%)`;
+        img.remove();
+      };
+
+      tile.appendChild(img);
+      sphere.appendChild(tile);
+    }
+
+    let rotX = -10, rotY = 0, dragging = false, lastX = 0, lastY = 0;
+    const wrap = document.getElementById("sphereWrap");
+
+    wrap.addEventListener("pointerdown", e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+    window.addEventListener("pointerup", () => dragging = false);
+    window.addEventListener("pointermove", e => {
+      if (!dragging) return;
+      rotY += (e.clientX - lastX) * 0.45;
+      rotX -= (e.clientY - lastY) * 0.45;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+
+    function animate() {
+      if (!dragging) rotY += 0.25;
+      sphere.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    document.getElementById("enterBtn").addEventListener("click", () => showScreen("letterScreen"));
+    document.getElementById("backBtn").addEventListener("click", () => showScreen("globeScreen"));
+  </script>
+</body>
+</html>
