@@ -109,62 +109,71 @@
       font-weight: 700;
       cursor: pointer;
     }
-  #intro {
-  background:
-    radial-gradient(circle at 22% 28%, rgba(255, 110, 180, 0.55), transparent 45%),
-    radial-gradient(circle at 78% 35%, rgba(139, 92, 246, 0.50), transparent 48%),
-    radial-gradient(circle at 52% 82%, rgba(251, 191, 36, 0.36), transparent 50%),
-    #090811;
-}
     #intro {
-  position: relative;
-  overflow: hidden;
-  background: radial-gradient(circle at center, #220b1b 0%, #090811 72%) !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: radial-gradient(circle at center, #2b0d23 0%, #090811 72%) !important;
 }
 
 #intro::before {
-  content: "";
-  position: absolute;
-  inset: -40%;
-  pointer-events: none;
+  content: "" !important;
+  position: fixed !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: max(180vmax, 1400px) !important;
+  height: max(180vmax, 1400px) !important;
+  transform: translate(-50%, -50%) !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
   background: repeating-conic-gradient(
     from 0deg at 50% 50%,
-    rgba(255, 165, 215, 0.36) 0deg 1.1deg,
+    rgba(255, 165, 215, 0.42) 0deg 1.1deg,
     transparent 1.1deg 7.5deg,
-    rgba(255, 235, 245, 0.22) 7.5deg 8.2deg,
+    rgba(255, 235, 245, 0.25) 7.5deg 8.2deg,
     transparent 8.2deg 16deg
-  );
-  -webkit-mask-image: radial-gradient(circle, transparent 0 11%, #000 22%, rgba(0, 0, 0, 0.45) 58%, transparent 76%);
-  mask-image: radial-gradient(circle, transparent 0 11%, #000 22%, rgba(0, 0, 0, 0.45) 58%, transparent 76%);
-  animation: burstPulse 1.4s ease-out infinite;
+  ) !important;
+  -webkit-mask-image: radial-gradient(circle, transparent 0 8%, #000 18%, rgba(0, 0, 0, 0.55) 55%, transparent 78%) !important;
+  mask-image: radial-gradient(circle, transparent 0 8%, #000 18%, rgba(0, 0, 0, 0.55) 55%, transparent 78%) !important;
+  animation: burstPulseFull 1.4s ease-out infinite !important;
 }
 
 #introText,
 .intro-word {
-  position: relative;
-  z-index: 2;
-  color: #ff9fd0 !important;
+  position: relative !important;
+  z-index: 2 !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  background: transparent !important;
+  font-size: clamp(96px, 22vw, 220px) !important;
+  line-height: 1 !important;
   font-weight: 800 !important;
+  color: #ff9fd0 !important;
   text-shadow:
-    0 0 14px rgba(255, 130, 195, 0.95),
-    0 0 34px rgba(255, 105, 180, 0.75),
-    0 0 68px rgba(236, 72, 153, 0.45) !important;
+    0 0 18px rgba(255, 130, 195, 0.95),
+    0 0 42px rgba(255, 105, 180, 0.78),
+    0 0 80px rgba(236, 72, 153, 0.5) !important;
 }
 
-@keyframes burstPulse {
+@keyframes burstPulseFull {
   0% {
     opacity: 0.25;
-    transform: scale(0.72) rotate(0deg);
+    transform: translate(-50%, -50%) scale(0.75) rotate(0deg);
   }
   45% {
     opacity: 1;
-    transform: scale(1.06) rotate(3deg);
+    transform: translate(-50%, -50%) scale(1.05) rotate(3deg);
   }
   100% {
     opacity: 0;
-    transform: scale(1.38) rotate(6deg);
+    transform: translate(-50%, -50%) scale(1.32) rotate(6deg);
   }
-
     </style>
 </head>
 <body>
